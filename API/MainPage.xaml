@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="API.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="13">
+            <Entry x:Name="filtrado" Placeholder="Ingrese la letra a buscar"/>
+            <Button Text="Filtrar" Clicked="filtro"/> 
+            <CollectionView x:Name="listado">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="LightBlue" CornerRadius="10" Margin="10" Padding="10">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="Medium"/>
+                                <Label Text="{Binding email}" FontSize="Medium"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Button Text="Consulta" Clicked="consultar"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
